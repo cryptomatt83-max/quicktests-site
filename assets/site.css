@@ -27,11 +27,11 @@ a:hover { color: var(--blue-deep); text-decoration-thickness: 2px; }
 .skip:focus { top: 1rem; }
 .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.5rem; }
 
-/* Header: the wordmark image has white margins, so it is drawn larger and pulled left. */
+/* Header */
 .site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .header-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 2rem; padding-top: .45rem; padding-bottom: .45rem; }
-.brand { display: block; margin-left: -.63rem; }
-.brand img { width: auto; height: 3.6rem; }
+.brand { display: block; margin-left: -.15rem; padding: .35rem 0; }
+.brand img { width: auto; height: 2.6rem; }
 .site-nav { display: flex; gap: 1.6rem; }
 .site-nav a { padding: .35rem 0; border-bottom: 3px solid transparent; color: var(--ink); font-size: .98rem; font-weight: 600; text-decoration: none; }
 .site-nav a:hover { color: var(--blue); border-bottom-color: var(--line); }
@@ -103,8 +103,7 @@ strong { font-weight: 650; }
 @media (max-width: 640px) {
   body { font-size: 16px; }
   .wrap { padding-left: 1.15rem; padding-right: 1.15rem; }
-  .brand { margin-left: -.52rem; }
-  .brand img { height: 3rem; }
+  .brand img { height: 2.2rem; }
   .site-nav { gap: 1.2rem; }
   .hero { padding: 2.4rem 0 2.8rem; }
   .hero-grid { grid-template-columns: 1fr; gap: 1.4rem; }
