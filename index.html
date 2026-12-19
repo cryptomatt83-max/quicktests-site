@@ -25,7 +25,14 @@
 <div class="hero-copy">
 <h1>Practice exams for the tests that matter — all in one app.</h1>
 <p class="lede">Start with ASWB Clinical, NREMT EMT, NCLEX-RN, NCLEX-PN, PMP, FAA Part 107 or NMLS SAFE MLO, each with 1,000 original practice questions written to mirror the real exam’s blueprint. Take 10-question quizzes, get a full explanation for every answer, and track your progress quiz by quiz. No ads.</p>
-<p><a class="button" href="https://play.google.com/store/apps/details?id=com.quiz.quicktests_app">Get it on Google Play</a></p>
+<p id="store-buttons"><a class="button" id="play-btn" href="https://play.google.com/store/apps/details?id=com.quiz.quicktests_app">Get it on Google Play</a> <a class="button" id="ios-btn" href="#" hidden>Download on the App Store</a></p>
+<script>
+(function(){var ua=navigator.userAgent||"";var iosUrl=""; /* App Store URL at iOS launch */
+var play=document.getElementById("play-btn"),ios=document.getElementById("ios-btn");
+if(/iphone|ipad|ipod/i.test(ua)){play.hidden=true;if(iosUrl){ios.href=iosUrl;ios.hidden=false;}else{ios.textContent="iPhone version coming soon";ios.removeAttribute("href");ios.hidden=false;}}
+else if(/android/i.test(ua)){ios.hidden=true;}
+else{if(iosUrl){ios.href=iosUrl;ios.hidden=false;}}})();
+</script>
 </div>
 </div>
 </section>
