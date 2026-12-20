@@ -9,6 +9,13 @@
 var ua=navigator.userAgent||"";
 var play="https://play.google.com/store/apps/details?id=com.quiz.quicktests_app";
 var ios=""; /* App Store URL at iOS launch */
+/* utm_* tags on this page's link (the app's share links: utm_source=app_share) go on to
+   Google Play as the install referrer, so Play Console can count the installs they bring. */
+var q=new URLSearchParams(location.search),tags=[];
+["utm_source","utm_medium","utm_campaign","utm_content","utm_term"].forEach(function(k){
+  var v=q.get(k);if(v){tags.push(k+"="+encodeURIComponent(v));}
+});
+if(tags.length){play+="&referrer="+encodeURIComponent(tags.join("&"));}
 if(/android/i.test(ua)){location.replace(play);}
 else if(/iphone|ipad|ipod/i.test(ua)&&ios){location.replace(ios);}
 </script></head>
@@ -16,6 +23,8 @@ else if(/iphone|ipad|ipod/i.test(ua)&&ios){location.replace(ios);}
 <img src="assets/quicktests-logo.svg" width="320" alt="QuickTests" style="margin:0 auto">
 <h1>Get QuickTests</h1>
 <p class="lede" style="margin:1rem auto">Practice exams for the tests that matter — 1,000 questions per exam, 2 free quizzes each.</p>
-<p><a class="button" href="https://play.google.com/store/apps/details?id=com.quiz.quicktests_app">Get it on Google Play</a></p>
+<p><a class="button" id="play-link" href="https://play.google.com/store/apps/details?id=com.quiz.quicktests_app">Get it on Google Play</a></p>
 <p id="ios-note">iPhone version coming soon.</p>
-</main></body></html>
+</main>
+<script>document.getElementById("play-link").href=play;</script>
+</body></html>
